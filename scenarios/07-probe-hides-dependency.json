@@ -1,0 +1,30 @@
+{
+  "why": "The probe fails because the cache is down. The log says so without the usual words.",
+  "alert": {
+    "name": "KubePodNotReady",
+    "namespace": "shop",
+    "pod": "catalog-1",
+    "summary": ""
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "kubernetes",
+      "query": "pod status catalog-1",
+      "content": "phase=Running\ncontainer=app image=shop/catalog:5.5 memory_limit=512Mi\ncontainer=app ready=false restarts=0\n"
+    },
+    {
+      "id": "E2",
+      "source": "kubernetes",
+      "query": "events for catalog-1",
+      "content": "Warning Unhealthy x40: Readiness probe failed: HTTP probe failed with statuscode: 503\n"
+    },
+    {
+      "id": "E3",
+      "source": "loki",
+      "query": "problem lines",
+      "content": "readyz: redis.shop.svc:6379 i/o timeout\nreadyz: reporting 503 because redis is unreachable\n"
+    }
+  ],
+  "want": "dependency_down"
+}

@@ -1,0 +1,32 @@
+# Read-only access. There is no verb here that can change anything, and no
+# access to Secrets or ConfigMaps.
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: pagewhy
+  namespace: monitoring
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: pagewhy
+rules:
+  - apiGroups: [""]
+    resources: ["pods", "pods/log"]
+    verbs: ["get"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["list"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: pagewhy
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: pagewhy
+subjects:
+  - kind: ServiceAccount
+    name: pagewhy
+    namespace: monitoring

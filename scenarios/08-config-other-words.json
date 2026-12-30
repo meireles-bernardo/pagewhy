@@ -1,0 +1,24 @@
+{
+  "why": "Same cause as 05, but the program words it differently.",
+  "alert": {
+    "name": "KubePodCrashLooping",
+    "namespace": "shop",
+    "pod": "mailer-1",
+    "summary": ""
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "kubernetes",
+      "query": "pod status mailer-1",
+      "content": "phase=Running\ncontainer=app image=shop/mailer:2.7 memory_limit=256Mi\ncontainer=app ready=false restarts=11 waiting=CrashLoopBackOff message=\"back-off 5m0s\" last_terminated=Error exit_code=1\n"
+    },
+    {
+      "id": "E2",
+      "source": "kubernetes",
+      "query": "previous log of mailer-1",
+      "content": "panic: strconv.Atoi: parsing \"25x\": invalid syntax\n  at config.go:41 reading SMTP_PORT\n"
+    }
+  ],
+  "want": "bad_config"
+}

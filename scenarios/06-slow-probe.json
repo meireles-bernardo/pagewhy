@@ -1,0 +1,30 @@
+{
+  "why": "The app is healthy but slower than the probe allows.",
+  "alert": {
+    "name": "KubePodCrashLooping",
+    "namespace": "shop",
+    "pod": "reports-1",
+    "summary": ""
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "kubernetes",
+      "query": "pod status reports-1",
+      "content": "phase=Running\ncontainer=app image=shop/reports:1.9 memory_limit=1Gi\ncontainer=app ready=true restarts=5 last_terminated=Completed exit_code=0\n"
+    },
+    {
+      "id": "E2",
+      "source": "kubernetes",
+      "query": "events for reports-1",
+      "content": "Warning Unhealthy x15: Liveness probe failed: context deadline exceeded (timeout 1s)\nNormal Killing x5: Container app failed liveness probe, will be restarted\n"
+    },
+    {
+      "id": "E3",
+      "source": "loki",
+      "query": "problem lines",
+      "content": "GET /healthz 200 1.42s\nGET /healthz 200 1.37s\n"
+    }
+  ],
+  "want": "failing_probe"
+}

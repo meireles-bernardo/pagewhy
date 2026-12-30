@@ -1,0 +1,24 @@
+{
+  "why": "The crash loop is a symptom: the database refuses connections.",
+  "alert": {
+    "name": "KubePodCrashLooping",
+    "namespace": "shop",
+    "pod": "orders-1",
+    "summary": ""
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "kubernetes",
+      "query": "pod status orders-1",
+      "content": "phase=Running\ncontainer=app image=shop/orders:3.3 memory_limit=512Mi\ncontainer=app ready=false restarts=14 waiting=CrashLoopBackOff message=\"back-off 5m0s\" last_terminated=Error exit_code=1\n"
+    },
+    {
+      "id": "E2",
+      "source": "kubernetes",
+      "query": "previous log of orders-1",
+      "content": "starting orders 3.3\nconnect postgres.shop.svc:5432: connection refused\nfatal: giving up after 5 attempts\n"
+    }
+  ],
+  "want": "dependency_down"
+}

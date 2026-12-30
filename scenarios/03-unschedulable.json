@@ -1,0 +1,24 @@
+{
+  "why": "Plain case: no node has room.",
+  "alert": {
+    "name": "KubePodNotReady",
+    "namespace": "shop",
+    "pod": "search-1",
+    "summary": ""
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "kubernetes",
+      "query": "pod status search-1",
+      "content": "phase=Pending\ncontainer=app image=shop/search:2.0 memory_limit=32Gi\n"
+    },
+    {
+      "id": "E2",
+      "source": "kubernetes",
+      "query": "events for search-1",
+      "content": "Warning FailedScheduling x12: 0/6 nodes are available: 6 Insufficient memory.\n"
+    }
+  ],
+  "want": "unschedulable"
+}

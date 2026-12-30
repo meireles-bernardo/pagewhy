@@ -1,0 +1,24 @@
+{
+  "why": "The evidence does not settle it. The right answer is to say so.",
+  "alert": {
+    "name": "KubePodCrashLooping",
+    "namespace": "shop",
+    "pod": "sync-1",
+    "summary": ""
+  },
+  "evidence": [
+    {
+      "id": "E1",
+      "source": "kubernetes",
+      "query": "pod status sync-1",
+      "content": "phase=Running\ncontainer=app image=shop/sync:0.9 memory_limit=512Mi\ncontainer=app ready=true restarts=1 last_terminated=Error exit_code=1\n"
+    },
+    {
+      "id": "E2",
+      "source": "prometheus",
+      "query": "max memory 30m",
+      "content": "container=app value=90177536\n"
+    }
+  ],
+  "want": "unknown"
+}
