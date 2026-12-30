@@ -12,6 +12,7 @@ import (
 
 	"pagewhy/internal/alert"
 	"pagewhy/internal/evidence"
+	"pagewhy/internal/redact"
 )
 
 // Claude asks a model for the diagnosis. The model gets text and returns text:
@@ -51,8 +52,9 @@ func prompt(a alert.Alert, items []evidence.Item) (string, error) {
 	if err != nil {
 		return "", err
 	}
+	// The collectors redact the evidence. The summary comes straight from the alert.
 	return fmt.Sprintf("Alert %q on pod %q in namespace %q.\nSummary: %q\n\n<evidence>\n%s\n</evidence>",
-		a.Name, a.Pod, a.Namespace, a.Summary, raw), nil
+		a.Name, a.Pod, a.Namespace, redact.Secrets(a.Summary), raw), nil
 }
 
 func (c Claude) Diagnose(ctx context.Context, a alert.Alert, items []evidence.Item) (Diagnosis, error) {

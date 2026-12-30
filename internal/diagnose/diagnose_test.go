@@ -80,3 +80,13 @@ func TestClaude(t *testing.T) {
 		}
 	}
 }
+
+func TestPromptRedactsSummary(t *testing.T) {
+	got, err := prompt(alert.Alert{Name: "A", Pod: "p", Namespace: "n", Summary: "login failed, password=hunter2"}, nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(got, "hunter2") {
+		t.Errorf("secret reached the model: %s", got)
+	}
+}

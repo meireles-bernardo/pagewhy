@@ -24,6 +24,8 @@ type payload struct {
 	} `json:"alerts"`
 }
 
+const maxPayload = 1 << 20 // 1 MiB, far above a real alert.
+
 // ErrNoFiringAlert means the payload held only resolved alerts, or none.
 var ErrNoFiringAlert = errors.New("no firing alert in payload")
 
@@ -31,7 +33,7 @@ var ErrNoFiringAlert = errors.New("no firing alert in payload")
 // because every query is scoped to them.
 func Parse(r io.Reader) (Alert, error) {
 	var p payload
-	if err := json.NewDecoder(r).Decode(&p); err != nil {
+	if err := json.NewDecoder(io.LimitReader(r, maxPayload)).Decode(&p); err != nil {
 		return Alert{}, fmt.Errorf("decode alertmanager payload: %w", err)
 	}
 	for _, a := range p.Alerts {
